@@ -1,0 +1,124 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body{
+    height: 100vh;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+    background-color: #f6f7fb;
+}
+.container{
+    background-color: #fff;
+    padding: 2rem 7rem;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+.result_images{
+    display: flex;
+    column-gap: 7rem;
+}
+.container.start .user_result{
+    transform-origin: right;
+    animation: userShake 0.7s ease infinite;
+}
+@keyframes userShake {
+    50%{
+        transform: rotate(10deg);
+    }
+}
+.container.start .CPU_result{
+    animation: cpuShake 0.7s ease infinite;
+}
+@keyframes cpuShake {
+    50%{
+        transform: rotate(-10deg);
+    }
+}
+.result_images img{
+    width:100px;
+}
+.user_result img {
+    transform: rotate(90deg);
+}
+.CPU_result img{
+    transform: rotate(-90deg) rotateY(180deg);
+}
+.result{
+    text-align: center;
+    font-size: 2rem;
+    color: #7d2ae8;
+    margin-top: 1.5rem;
+}
+.option_image img{
+    width: 50px;
+}
+.option_images{
+    display: flex;
+    text-align: center;
+    margin-top: 2.5rem;
+    justify-content: space-between;
+}
+.container.start .option_images{
+    pointer-events: none;
+}
+.option_image{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.3s ease;    
+}
+.option_images :hover{
+    opacity: 1;
+}
+.option_image.active {
+    opacity: 1;
+}
+.option_image img{
+    pointer-events:none; 
+}
+.option_image p{
+   color: #7d2ae8;
+   font-size: 1.235rem;
+   margin-top:1rem;
+   pointer-events:none;        
+}
+/* ===== Responsive ===== */
+
+@media (max-width: 600px) {
+
+  .images img {
+    width: 70px !important;
+  }
+
+  h1 {
+    font-size: 20px !important;
+  }
+
+  .result {
+    font-size: 16px !important;
+  }
+
+  .container {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .images img {
+    width: 90px !important;
+  }
+
+  h1 {
+    font-size: 24px !important;
+  }
+
+  .result {
+    font-size: 18px !important;
+  }
+}
